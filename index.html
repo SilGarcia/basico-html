@@ -1,0 +1,848 @@
+<!DOCTYPE html> <!-- Informa ao navegador que este documento usa a versão HTML5 mais recente -->
+<html lang="pt-BR"> <!-- Tag raiz do documento com o idioma definido para Português do Brasil -->
+<head>
+    <!-- Define a codificação de caracteres para UTF-8 (suporta acentos e emojis) -->
+    <meta charset="UTF-8"> 
+    
+    <!-- Garante a responsividade em telas de celulares e tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    
+    <!-- Título da página exibido na aba do navegador -->
+    <title>Módulo 1: Fundamentos da Web & Semântica HTML5</title>
+    
+    <style>
+        /* :root define Variáveis CSS globais para facilitar manutenção e temas */
+        :root {
+            --bg-primary: #0f172a;    /* Cor do fundo principal (Escuro) */
+            --bg-secondary: #1e293b;  /* Cor dos painéis e cartões */
+            --bg-card: #182234;       /* Cor interna dos cards */
+            --accent-color: #3b82f6;  /* Cor de destaque principal (Azul) */
+            --accent-hover: #2563eb;  /* Cor do botão ao passar o mouse */
+            --accent-green: #10b981;  /* Cor do botão executar (Verde) */
+            --text-primary: #f8fafc;  /* Cor principal do texto */
+            --text-secondary: #94a3b8;/* Cor secundária do texto (Suave) */
+            --border-color: #334155;  /* Cor das bordas das caixas */
+            --code-bg: #090d16;       /* Cor de fundo do editor de código */
+            --font-mono: 'Fira Code', 'Consolas', monospace; /* Fonte para código */
+        }
+
+        /* Atributo customizado para o tema claro quando ativado via JavaScript */
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: #f8fafc;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-green: #059669;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #cbd5e1;
+            --code-bg: #1e293b;
+        }
+
+        /* Resets universais: zera margens/espaçamentos e define cálculo exato de caixa (box-sizing) */
+        * {
+            box-sizing: border-box; /* Inclui padding e border no cálculo do tamanho do elemento */
+            margin: 0;             /* Remove margens padrão dos elementos */
+            padding: 0;            /* Remove espaçamentos internos padrão */
+            transition: background-color 0.2s, color 0.2s; /* Animação suave na troca de tema */
+        }
+
+        /* Estilização do corpo (body) usando Flexbox em coluna */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary); /* Aplica cor de fundo via variável */
+            color: var(--text-primary);        /* Aplica cor do texto via variável */
+            line-height: 1.6;                  /* Altura das linhas de texto (melhora a leitura) */
+            min-height: 100vh;                 /* Garante no mínimo 100% da altura da tela */
+            display: flex;                      /* Flexbox para alinhar header, main e footer */
+            flex-direction: column;            /* Empilha os elementos verticalmente */
+        }
+
+        /* Cabeçalho superior do site */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between; /* Espaça o título à esquerda e o botão à direita */
+            align-items: center;            /* Alinha os itens verticalmente ao centro */
+            flex-wrap: wrap;                 /* Permite quebra de linha em telas pequenas */
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-title p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Botão para alternar tema claro/escuro */
+        .theme-toggle {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px; /* Borda arredondada */
+            cursor: pointer;   /* Transforma o cursor do mouse em 'mãozinha' */
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-color); /* Realce na borda quando o mouse passa por cima */
+        }
+
+        /* Menu de Navegação por Abas */
+        nav.tabs {
+            background-color: var(--bg-secondary);
+            padding: 0 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto; /* Adiciona rolagem horizontal em telas de celular se necessário */
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.85rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent; /* Linha inferior invisível por padrão */
+            white-space: nowrap; /* Evita que o texto do botão quebre em duas linhas */
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        /* Classe ativada via JS para o botão da aba atual */
+        .tab-btn.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color); /* Mostra a linha inferior destacada */
+        }
+
+        /* Conteúdo Principal */
+        main {
+            flex: 1; /* Ocupa todo o espaço vertical disponível na página */
+            padding: 1.5rem 2rem;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto; /* Centraliza a caixa no meio da tela */
+        }
+
+        /* Oculta o conteúdo da aba por padrão */
+        .tab-content {
+            display: none;
+        }
+
+        /* Exibe apenas a aba que tem a classe 'active' */
+        .tab-content.active {
+            display: block;
+        }
+
+        /* CSS Grid para a distribuição das cartas das aulas */
+        .lessons-grid {
+            display: grid;
+            /* Cria colunas automáticas de no mínimo 340px e expande proporcionalmente */
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem; /* Espaçamento entre os cartões */
+        }
+
+        .lesson-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Mantém o botão sempre alinhado na base do card */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Sombra suave para criar profundidade */
+        }
+
+        .lesson-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .lesson-badge {
+            display: inline-block;
+            background-color: rgba(59, 130, 246, 0.15);
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            width: fit-content;
+        }
+
+        .lesson-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .lesson-topics {
+            list-style: none; /* Remove as bolinhas padrão da lista ul */
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .lesson-topics li {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        /* Pseudoelemento ::before cria um marcador personalizado */
+        .lesson-topics li::before {
+            content: "•"; /* Adiciona o caractere de ponto */
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .btn-load-code {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            width: 100%;
+        }
+
+        .btn-load-code:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Layout do Playground (2 colunas: Editor na esquerda, Preview na direita) */
+        .playground-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Divide em duas colunas idênticas */
+            gap: 1.5rem;
+            min-height: 650px;
+        }
+
+        /* Media Query: Altera para 1 coluna em telas menores que 900px */
+        @media (max-width: 900px) {
+            .playground-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .editor-panel, .preview-panel {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: rgba(0, 0, 0, 0.15);
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-sm:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-run {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+        }
+
+        .btn-run:hover {
+            opacity: 0.9;
+        }
+
+        /* Caixa de edição de texto para escrever o código HTML */
+        textarea.code-editor {
+            width: 100%;
+            flex: 1;
+            background-color: var(--code-bg);
+            color: #e2e8f0;
+            font-family: var(--font-mono); /* Fonte monoespaçada essencial para programar */
+            font-size: 0.9rem;
+            padding: 1rem;
+            border: none;
+            outline: none; /* Remove o contorno de seleção padrão */
+            resize: none;  /* Desabilita o redimensionamento manual */
+            line-height: 1.5;
+            white-space: pre; /* Preserva os espaços e quebras de linha digitados */
+            tab-size: 2;     /* Define a largura da tecla TAB */
+        }
+
+        /* Elemento Iframe usado para renderizar e isolar a visualização do código */
+        iframe.preview-iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background-color: #ffffff; /* Fundo branco padronizado para renderizar o HTML */
+        }
+
+        /* Estilização da lista de desafios práticos */
+        .challenges-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .challenge-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Rodapé de créditos */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tag semântica <header>: Representa o cabeçalho superior do documento -->
+    <header>
+        <div class="header-title">
+            <!-- <h1>: Título de nível 1, o mais importante da hierarquia da página -->
+            <h1>💻 Curso de HTML5 & Web - Módulo 1</h1>
+            <!-- <p>: Tag de parágrafo simples para textos corridos -->
+            <p>Plataforma de Aprendizado & Editor de Código Hands-on</p>
+        </div>
+        <div class="header-actions">
+            <!-- <button>: Botão interativo que dispara uma função JS no evento onclick -->
+            <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+                <span>🌙</span> Alternar Tema
+            </button>
+        </div>
+    </header>
+
+    <!-- Tag semântica <nav>: Agrupa links ou botões de navegação principal -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('aulas')">📚 Conteúdo das Aulas</button>
+        <button class="tab-btn" onclick="switchTab('playground')">⚡ Playground de Código</button>
+        <button class="tab-btn" onclick="switchTab('desafios')">🎯 Desafios Práticos</button>
+    </nav>
+
+    <!-- Tag semântica <main>: Contém o conteúdo central e exclusivo desta página -->
+    <main>
+        <!-- TAB 1: CONTEÚDO DAS AULAS -->
+        <!-- <section>: Agrupa conteúdos relacionados tematicamente -->
+        <section id="tab-aulas" class="tab-content active">
+            <div class="lessons-grid">
+
+                <!-- Tag semântica <article>: Representa um bloco de conteúdo independente (neste caso, uma aula) -->
+                <!-- Aula 01 -->
+                <article class="lesson-card">
+                    <div>
+                        <!-- <span>: Elemento inline usado para aplicar estilo a um trecho de texto -->
+                        <span class="lesson-badge">AULA 01</span>
+                        <!-- <h2>: Título de nível 2, subseção na hierarquia HTML -->
+                        <h2 class="lesson-title">Como a Web Funciona & Primeiros Passos</h2>
+                        <!-- <ul>: Unordered List (Lista Não Ordenada com marcadores de marcadores/pontos) -->
+                        <ul class="lesson-topics">
+                            <!-- <li>: List Item (Item da lista) -->
+                            <li>Arquitetura Cliente-Servidor e Requisições</li>
+                            <li>O papel do Protocolo HTTP / HTTPS</li>
+                            <li>Tríade da Web: Papéis de HTML, CSS e JavaScript</li>
+                            <li>Configuração do ambiente (VS Code e extensões)</li>
+                        </ul>
+                    </div>
+                    <!-- Evento onclick chama a função loadLessonCode() passando o número da aula -->
+                    <button class="btn-load-code" onclick="loadLessonCode(1)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 02 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 02</span>
+                        <h2 class="lesson-title">Estrutura Básica & Anatomia HTML</h2>
+                        <ul class="lesson-topics">
+                            <!-- <code>: Formata pequenos trechos como código de computador -->
+                            <li>Declaração <code>&lt;!DOCTYPE html&gt;</code></li>
+                            <li>Tags estruturais: <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> e <code>&lt;body&gt;</code></li>
+                            <li>Meta tags essenciais e codificação UTF-8</li>
+                            <li>Hierarquia de Títulos (<code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>)</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(2)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 03 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 03</span>
+                        <h2 class="lesson-title">Elementos de Texto e Formatação</h2>
+                        <ul class="lesson-topics">
+                            <li>Parágrafos (<code>&lt;p&gt;</code>) e Quebras de linha (<code>&lt;br&gt;</code>)</li>
+                            <li>Destaques semânticos (<code>&lt;strong&gt;</code> e <code>&lt;em&gt;</code>)</li>
+                            <li>Citações (<code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>)</li>
+                            <li>Caracteres especiais (HTML Entities: &amp;copy;, &amp;lt;, etc.)</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(3)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 04 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 04</span>
+                        <h2 class="lesson-title">Hiperlinks e Caminhos de Arquivos</h2>
+                        <ul class="lesson-topics">
+                            <li>Tag de âncora <code>&lt;a&gt;</code> e atributo <code>href</code></li>
+                            <li>Atributo <code>target="_blank"</code> para novas abas</li>
+                            <li>Links internos, externos e âncoras na mesma página</li>
+                            <li>Diferença entre caminhos relativos e absolutos</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(4)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 05 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 05</span>
+                        <h2 class="lesson-title">Trabalhando com Mídias</h2>
+                        <ul class="lesson-topics">
+                            <li>Inserção de imagens com <code>&lt;img&gt;</code> (src, alt)</li>
+                            <li>Tags nativas de áudio (<code>&lt;audio&gt;</code>) e vídeo (<code>&lt;video&gt;</code>)</li>
+                            <li>Otimização de arquivos e formatos da web</li>
+                            <li>Boas práticas de Acessibilidade (a11y)</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(5)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 06 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 06</span>
+                        <h2 class="lesson-title">Listas e Organização de Dados</h2>
+                        <ul class="lesson-topics">
+                            <li>Listas ordenadas (<code>&lt;ol&gt;</code>) e não ordenadas (<code>&lt;ul&gt;</code>)</li>
+                            <li>Itens de lista (<code>&lt;li&gt;</code>) e listas aninhadas</li>
+                            <li>Listas de definição (<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>)</li>
+                            <li>Casos de uso para navegação e menus</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(6)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 07 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 07</span>
+                        <h2 class="lesson-title">Tabelas e Dados Estruturados</h2>
+                        <ul class="lesson-topics">
+                            <li>Estrutura de tabelas: <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></li>
+                            <li>Agrupadores: <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></li>
+                            <li>Mesclagem com <code>colspan</code> e <code>rowspan</code></li>
+                            <li>Legendas com <code>&lt;caption&gt;</code></li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(7)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+                <!-- Aula 08 -->
+                <article class="lesson-card">
+                    <div>
+                        <span class="lesson-badge">AULA 08</span>
+                        <h2 class="lesson-title">HTML5 Semântico e Estrutura</h2>
+                        <ul class="lesson-topics">
+                            <li>Tags semânticas: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code></li>
+                            <li>Organização: <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></li>
+                            <li>Impacto direto na Acessibilidade (a11y)</li>
+                            <li>Importância para SEO e motores de busca</li>
+                        </ul>
+                    </div>
+                    <button class="btn-load-code" onclick="loadLessonCode(8)">
+                        <span>▶</span> Testar Exemplo no Editor
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TAB 2: PLAYGROUND DE CÓDIGO (EDITOR AO VIVO) -->
+        <section id="tab-playground" class="tab-content">
+            <div class="playground-container">
+                <!-- Painel do Editor de Código -->
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📝 Editor HTML</span>
+                        <div class="panel-controls">
+                            <button class="btn-sm" onclick="clearEditor()">Limpar</button>
+                            <button class="btn-sm btn-run" onclick="runCode()">Executar ⚙️</button>
+                        </div>
+                    </div>
+                    <!-- Elemento <textarea> usado como caixa de texto multi-linhas para edição de código -->
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="Digite seu código HTML aqui..."></textarea>
+                </div>
+
+                <!-- Painel de Visualização (Preview) -->
+                <div class="preview-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">👁️ Visualização em Tempo Real</span>
+                    </div>
+                    <!-- Elemento <iframe> cria uma página incorporada isolada para renderizar o resultado -->
+                    <iframe id="previewFrame" class="preview-iframe"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: DESAFIOS PRÁTICOS -->
+        <section id="tab-desafios" class="tab-content">
+            <div class="challenges-list">
+                <article class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Desafio 1: Cartão de Apresentação Pessoal</h3>
+                        <span class="tag">Iniciante</span>
+                    </div>
+                    <p>Crie um cartão usando marcas semânticas (&lt;h1&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;a&gt;). Adicione sua foto com a tag &lt;img&gt;, uma breve bio e links para suas redes sociais.</p>
+                </article>
+
+                <article class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Desafio 2: Tabela de Grade Horária Escolar</h3>
+                        <span class="tag">Intermediário</span>
+                    </div>
+                    <p>Construa uma tabela estruturada com &lt;thead&gt;, &lt;tbody&gt; e &lt;tfoot&gt;. Utilize <code>colspan</code> ou <code>rowspan</code> para indicar o horário do intervalo/recreio.</p>
+                </article>
+
+                <article class="challenge-card">
+                    <div class="challenge-header">
+                        <h3 class="challenge-title">Desafio 3: Página de Artigo Semântico</h3>
+                        <span class="tag">Avançado</span>
+                    </div>
+                    <p>Crie o layout de uma notícia usando &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;aside&gt; para notícias relacionadas e &lt;footer&gt; com os direitos autorais.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tag semântica <footer>: Representa o rodapé final do site -->
+    <footer>
+        <p>Desenvolvido para apoio às aulas de Fundamentos de Desenvolvimento Web &bull; HTML5 Semântico</p>
+    </footer>
+
+    <!-- Tag <script>: Contém o código JavaScript para dar interatividade à página -->
+    <script>
+        // Objeto JavaScript que armazena os códigos de exemplo de cada aula como Strings
+        const lessonExamples = {
+            1: `<!-- AULA 01: Primeiros Passos na Web -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aula 01</title>
+</head>
+<body>
+    <h1>Bem-vindo ao Curso de HTML5!</h1>
+    <p>A Web funciona através do modelo Cliente-Servidor.</p>
+    <p>O navegador (cliente) solicita páginas e o servidor responde com HTML, CSS e JS.</p>
+</body>
+</html>`,
+
+            2: `<!-- AULA 02: Anatomia do HTML & Títulos -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Anatomia de um Documento</title>
+</head>
+<body>
+    <h1>Título Principal (h1)</h1>
+    <h2>Subtítulo de Seção (h2)</h2>
+    <h3>Tópico Específico (h3)</h3>
+    <h6>Título de Menor Hierarquia (h6)</h6>
+</body>
+</html>`,
+
+            3: `<!-- AULA 03: Elementos de Texto e Entities -->
+<p>Este é um parágrafo com <strong>texto em negrito semântico</strong> e <em>texto em itálico enfático</em>.</p>
+
+<p>Linha 1<br>Linha 2 após quebra com br.</p>
+
+<blockquote>
+    "A simplicidade é o último grau de sofisticação." - Leonardo da Vinci
+</blockquote>
+
+<p>Caracteres especiais: &copy; Direitos Autorais | &lt;HTML5&gt; | &amp; E comercial</p>`,
+
+            4: `<!-- AULA 04: Links e Navegação -->
+<h2>Navegação e Hiperlinks</h2>
+
+<!-- Link Externo (Abre em nova aba) -->
+<p>Acesse o <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a> para documentação oficial.</p>
+
+<!-- Link Interno de Âncora -->
+<p><a href="#secao-final">Ir para o final da página</a></p>
+
+<div style="height: 300px; background-color: #f0f0f0; margin: 10px 0; padding: 10px;">
+    Role a página para testar a âncora...
+</div>
+
+<h3 id="secao-final">Seção Final Alcançada!</h3>`,
+
+            5: `<!-- AULA 05: Trabalhando com Mídias -->
+<h2>Inclusão de Mídias Nativas</h2>
+
+<!-- Imagem com acessibilidade -->
+<img src="https://picsum.photos/400/200" alt="Imagem de exemplo aleatória da natureza" style="border-radius: 8px; max-width: 100%;">
+
+<h3>Áudio Nativo:</h3>
+<audio controls>
+    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>`,
+
+            6: `<!-- AULA 06: Listas Ordenadas, Não Ordenadas e Definição -->
+<h2>Tipos de Listas</h2>
+
+<h3>Lista Não Ordenada (Linguagens):</h3>
+<ul>
+    <li>HTML5</li>
+    <li>CSS3</li>
+    <li>JavaScript</li>
+</ul>
+
+<h3>Lista Ordenada (Passos para criar um site):</h3>
+<ol>
+    <li>Planejar a estrutura</li>
+    <li>Escrever o código HTML</li>
+    <li>Estilizar com CSS</li>
+</ol>
+
+<h3>Lista de Definição (Glossário):</h3>
+<dl>
+    <dt><strong>HTML</strong></dt>
+    <dd>Linguagem de Marcação de Hipertexto usada para estruturar páginas web.</dd>
+</dl>`,
+
+            7: `<!-- AULA 07: Tabelas Estruturadas -->
+<h2>Tabela de Notas dos Alunos</h2>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left; padding: 8px;">
+    <caption>Rendimento Acadêmico - Módulo 1</caption>
+    <thead>
+        <tr style="background-color: #e2e8f0;">
+            <th>Aluno</th>
+            <th>Módulo</th>
+            <th>Nota</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Ana Silva</td>
+            <td rowspan="2">HTML5 & Web</td>
+            <td>9.5</td>
+        </tr>
+        <tr>
+            <td>Carlos Souza</td>
+            <td>8.8</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr style="background-color: #f8fafc;">
+            <td colspan="2"><strong>Média da Turma</strong></td>
+            <td><strong>9.15</strong></td>
+        </tr>
+    </tfoot>
+</table>`,
+
+            8: `<!-- AULA 08: HTML5 Semântico -->
+<header style="background: #2563eb; color: white; padding: 10px;">
+    <h1>Portal de Notícias Semântico</h1>
+    <nav><a href="#" style="color: white;">Home</a> | <a href="#" style="color: white;">Sobre</a></nav>
+</header>
+
+<main style="padding: 15px;">
+    <article style="border-bottom: 1px solid #ccc; margin-bottom: 10px;">
+        <h2>Entenda a importância da Semântica no HTML5</h2>
+        <p>Tags semânticas melhoram a acessibilidade para leitores de tela e otimizam o SEO para motores de busca.</p>
+    </article>
+</main>
+
+<aside style="background: #f1f5f9; padding: 10px;">
+    <h3>Artigos Relacionados</h3>
+    <p>Acessibilidade Web (a11y) para todos.</p>
+</aside>
+
+<footer style="background: #1e293b; color: white; padding: 10px; margin-top: 10px;">
+    <p>&copy; 2026 Curso de Web Design Semântico</p>
+</footer>`
+        };
+
+        /**
+         * Função para alternar entre as abas do sistema
+         * @param {string} tabId - Nome da aba a ser exibida ('aulas', 'playground', 'desafios')
+         */
+        function switchTab(tabId) {
+            // document.querySelectorAll seleciona múltiplos elementos HTML com a classe especificada
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Procura e ativa o botão correspondente à aba clicada
+            const selectedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if(selectedBtn) selectedBtn.classList.add('active'); // classList.add adiciona uma classe CSS ao elemento
+
+            // document.getElementById seleciona o elemento pelo ID único e exibe o conteúdo
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        /**
+         * Carrega o código da aula selecionada diretamente para o Editor de Texto
+         * @param {number} lessonNumber - Número da aula de 1 a 8
+         */
+        function loadLessonCode(lessonNumber) {
+            const editor = document.getElementById('codeEditor');
+            // Altera a propriedade .value do textarea com o código da aula
+            editor.value = lessonExamples[lessonNumber] || '';
+            switchTab('playground'); // Alterna para a aba do playground automaticamente
+            runCode();               // Executa o código imediatamente
+        }
+
+        /**
+         * Pega o código digitado no textarea e renderiza dentro do iframe em tempo real
+         */
+        function runCode() {
+            const code = document.getElementById('codeEditor').value; // Obtém o código escrito pelo aluno
+            const iframe = document.getElementById('previewFrame');   // Captura o elemento iframe
+            // Obtém o documento interno do iframe (compatibilidade entre navegadores)
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+            iframeDoc.open();  // Abre o documento do iframe para escrita
+            iframeDoc.write(code); // Escreve o código HTML no iframe
+            iframeDoc.close(); // Fecha o documento para finalizar a renderização
+        }
+
+        /**
+         * Limpa o conteúdo do editor e da tela de visualização
+         */
+        function clearEditor() {
+            document.getElementById('codeEditor').value = ''; // Limpa a caixa de texto
+            runCode(); // Atualiza a tela deixando-a em branco
+        }
+
+        /**
+         * Alterna o tema da página entre Escuro (padrão) e Claro
+         */
+        function toggleTheme() {
+            const body = document.body;
+            // getAttribute lê o valor de um atributo HTML (ex: data-theme)
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            if (newTheme === 'light') {
+                body.setAttribute('data-theme', 'light'); // Define o atributo para tema claro
+            } else {
+                body.removeAttribute('data-theme');       // Remove o atributo para voltar ao tema escuro
+            }
+        }
+
+        // Evento window.onload: Disparado automaticamente assim que toda a página for carregada
+        window.onload = function() {
+            // Carrega o exemplo da Aula 1 por padrão ao abrir a plataforma
+            document.getElementById('codeEditor').value = lessonExamples[1];
+            runCode(); // Renderiza o código inicial
+        };
+    </script>
+</body>
+</html>
